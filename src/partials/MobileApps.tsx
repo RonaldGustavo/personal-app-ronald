@@ -7,7 +7,12 @@ import {
   type PlayStoreCategory,
 } from '@/data';
 
-const CATEGORIES: PlayStoreCategory[] = ['All', 'Utility & Education', 'Games'];
+const CATEGORIES: PlayStoreCategory[] = [
+  'All',
+  'Enterprise',
+  'Utility & Education',
+  'Games',
+];
 
 const MobileApps = () => {
   const [selectedCategory, setSelectedCategory] = useState<PlayStoreCategory>('All');
@@ -28,9 +33,9 @@ const MobileApps = () => {
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">
               Published Mobile Apps
             </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-[54ch]">
-              10 Android applications shipped end-to-end to the Google Play Store across
-              education, utility, and interactive mobile games.
+            <p className="mt-2 text-sm text-zinc-400 max-w-[56ch]">
+              Enterprise production apps handled in my company alongside 10 personal Android
+              applications published on the Google Play Store.
             </p>
           </div>
 
@@ -86,50 +91,62 @@ const MobileApps = () => {
         </div>
 
         {/* Apps Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
-          {filteredApps.map((app, index) => (
-            <a
-              key={app.packageId}
-              href={app.playUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-aos="fade-up"
-              data-aos-delay={index * 40}
-              className="group flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.045] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-sm">
-                <Image
-                  src={app.iconUrl}
-                  alt={`${app.name} app icon`}
-                  fill
-                  sizes="56px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-semibold text-zinc-100 group-hover:text-white transition-colors truncate">
-                    {app.name}
-                  </h3>
-                  <span
-                    className="text-xs text-zinc-500 group-hover:text-sky-400 transition-colors shrink-0"
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {filteredApps.map((app, index) => {
+            const isEnterprise = app.category === 'Enterprise';
+            return (
+              <a
+                key={app.packageId}
+                href={app.playUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-aos="fade-up"
+                data-aos-delay={index * 40}
+                className={`group flex items-start gap-4 rounded-2xl border p-4 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  isEnterprise
+                    ? 'border-sky-400/25 bg-white/[0.035] hover:border-sky-400/50 hover:bg-white/[0.06]'
+                    : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.045]'
+                }`}
+              >
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-sm">
+                  <Image
+                    src={app.iconUrl}
+                    alt={`${app.name} app icon`}
+                    fill
+                    sizes="56px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
 
-                <p className="mt-0.5 font-mono text-[11px] text-sky-400">
-                  {app.genre}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm sm:text-base font-semibold text-zinc-100 group-hover:text-white transition-colors truncate">
+                      {app.name}
+                    </h3>
+                    <span
+                      className="text-xs text-zinc-500 group-hover:text-sky-400 transition-colors shrink-0"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  </div>
 
-                <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2">
-                  {app.description}
-                </p>
-              </div>
-            </a>
-          ))}
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                    <p className="font-mono text-[11px] text-sky-400">{app.genre}</p>
+                    {app.badge && (
+                      <span className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                        {app.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2">
+                    {app.description}
+                  </p>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </div>

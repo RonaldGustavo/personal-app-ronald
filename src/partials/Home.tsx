@@ -8,7 +8,7 @@ const Home = () => {
         <div className="lg:col-span-7 order-2 lg:order-1">
           <div className="space-y-8" data-aos="fade-up" data-aos-duration="700">
             <Intro
-              roleLabel="Section Head Frontend Engineer · Jakarta, ID"
+              roleLabel="Section Head Frontend Engineer · PT. Depoguna Bangunan Online"
               nameSequence={[
                 'Ronald Gustavo',
                 2200,
@@ -17,7 +17,7 @@ const Home = () => {
                 'Web & Mobile Lead',
                 1800,
               ]}
-              summary="Architecting scalable React & Next.js web platforms, offline-first React Native apps, and cross-platform Flutter products. Leading frontend standards and shipping 10+ published Android apps."
+              summary="Architecting React & Next.js platforms, offline-first React Native apps, and cross-framework design systems in production."
             />
             <Contact contacts={CONTACTS_DATA} />
           </div>

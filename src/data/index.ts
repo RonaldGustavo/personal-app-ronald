@@ -24,22 +24,33 @@ export type PublicationItem = {
   url: string;
 };
 
+export type ProjectKind = 'enterprise' | 'demo';
+
 export type ProjectItem = {
   title: string;
+  kind: ProjectKind;
   category: string;
-  url: string;
+  url?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  previewHost?: string;
   tech: string[];
   highlight: string;
   description: string;
 };
 
-export type PlayStoreCategory = 'All' | 'Utility & Education' | 'Games';
+export type PlayStoreCategory =
+  | 'All'
+  | 'Enterprise'
+  | 'Utility & Education'
+  | 'Games';
 
 export type PlayStoreApp = {
   packageId: string;
   name: string;
   category: Exclude<PlayStoreCategory, 'All'>;
   genre: string;
+  badge?: string;
   description: string;
   iconUrl: string;
   playUrl: string;
@@ -60,15 +71,23 @@ export const RESUME_PATH = '/assets/document/cv-resume-ronaldgustavo.pdf';
 export const CORE_STACK: { group: string; items: string[] }[] = [
   {
     group: 'Web Frontend',
-    items: ['React', 'Next.js', 'TypeScript', 'Vue.js', 'Nuxt', 'Angular', 'Tailwind CSS'],
+    items: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Vue.js',
+      'Nuxt',
+      'StencilJS',
+      'Tailwind CSS',
+    ],
   },
   {
     group: 'Mobile & Cross-Platform',
     items: ['React Native CLI', 'Expo CLI', 'Flutter', 'Dart', 'Realm Offline DB'],
   },
   {
-    group: 'State, Data & Tooling',
-    items: ['Redux', 'GraphQL', 'REST APIs', 'Node.js', 'Three.js', 'Figma'],
+    group: 'Architecture, State & UI',
+    items: ['Design Tokens', 'Redux', 'GraphQL', 'REST APIs', 'Node.js', 'Figma'],
   },
 ];
 
@@ -169,9 +188,52 @@ export const CONTACTS_DATA: ContactItem[] = [
   },
 ];
 
-export const PROJECTS_DATA: ProjectItem[] = [
+export const ENTERPRISE_PROJECTS: ProjectItem[] = [
+  {
+    title: 'Portal App',
+    kind: 'enterprise',
+    category: 'Enterprise Gateway · React',
+    imageSrc: '/assets/image/projects/portal-app.png',
+    imageAlt: 'Portal App unified internal dashboard for SSO access across company apps',
+    previewHost: 'portal.internal · Authenticated Gateway',
+    tech: ['React', 'TypeScript', 'Global Boilerplate', 'Per-App Auth'],
+    highlight:
+      'Unified internal portal powered by a shared global React boilerplate with isolated per-application authentication.',
+    description:
+      'Serves as the primary entry point connecting internal platforms (Monitoring Systems, CMS DTO, CMS Principal, Loyalty Point, Internal Settings, and Help Desk). Built on a standardized global React boilerplate with per-app authentication boundaries for strict enterprise security.',
+  },
+  {
+    title: 'DBO Manager App',
+    kind: 'enterprise',
+    category: 'B2B Operations Platform · React',
+    imageSrc: '/assets/image/projects/manager-app.png',
+    imageAlt: 'DBO Manager App dashboard showing order tracking, Surat Jalan, and salesman performance',
+    previewHost: 'manager.internal · B2B Operations',
+    tech: ['React', 'TypeScript', 'Redux', 'REST APIs'],
+    highlight:
+      'Partner operations dashboard for purchase orders, delivery notes (Surat Jalan), inventory, and salesman monitoring.',
+    description:
+      'Production B2B platform used by business partners to manage orders, track outstanding delivery notes (Surat Jalan), administer product catalogs, and monitor field sales activity synchronized directly with the DBO Salesman mobile app. Engineered with clean, scalable React infrastructure.',
+  },
+  {
+    title: 'Nova Design System',
+    kind: 'enterprise',
+    category: 'Design Tokens & UI Kit · Multi-Framework',
+    imageSrc: '/assets/image/projects/design-system.png',
+    imageAlt: 'Nova Design System documentation showing Figma Design Tokens, StencilJS Web Components, and CLI installer',
+    previewHost: 'nova.internal · UI Kit & Tokens',
+    tech: ['StencilJS', 'Design Tokens', 'Figma Sync', 'Tailwind v4', 'React & Vue'],
+    highlight:
+      'Global component library compiling Figma design tokens into Web Components, React, and Vue packages.',
+    description:
+      'Cross-framework design system translating Figma design tokens directly into native StencilJS Web Components and Tailwind v4 utilities. Provides zero-config React, Next.js, Vue 3 / Nuxt, and React Native integrations via CLI installer to keep UI/UX consistent across every application.',
+  },
+];
+
+export const DEMO_PROJECTS: ProjectItem[] = [
   {
     title: 'Pokemon App',
+    kind: 'demo',
     category: 'Next.js · TypeScript',
     url: 'https://pokemon-app-next-six.vercel.app',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -181,6 +243,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'Animelist App',
+    kind: 'demo',
     category: 'Nuxt 3 · GraphQL',
     url: 'https://animelist-nuxt-ts.vercel.app',
     tech: ['Nuxt 3', 'TypeScript', 'GraphQL'],
@@ -190,6 +253,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: '3D Animation',
+    kind: 'demo',
     category: 'WebGL · Three.js',
     url: 'https://threejs-3-d-animation.vercel.app',
     tech: ['Three.js', 'JavaScript', 'Vite'],
@@ -199,6 +263,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'To Do List Task',
+    kind: 'demo',
     category: 'React · Drag & Drop',
     url: 'https://to-do-list-react-nine-ruby.vercel.app/',
     tech: ['React', 'Vanilla CSS'],
@@ -208,6 +273,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'CMS TMDB',
+    kind: 'demo',
     category: 'React · Data Management',
     url: 'https://cms-tmdb-react.vercel.app',
     tech: ['React', 'TMDb API'],
@@ -217,6 +283,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'Movie App',
+    kind: 'demo',
     category: 'React · Search UI',
     url: 'https://movie-ronald.vercel.app',
     tech: ['React', 'JavaScript'],
@@ -226,6 +293,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'Calculator App',
+    kind: 'demo',
     category: 'Angular 19 · TypeScript',
     url: 'https://angular-calculator-app-beta.vercel.app/calculator',
     tech: ['Angular 19', 'TypeScript'],
@@ -235,7 +303,36 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
 ];
 
+export const PROJECTS_DATA: ProjectItem[] = [
+  ...ENTERPRISE_PROJECTS,
+  ...DEMO_PROJECTS,
+];
+
 export const PLAYSTORE_APPS: PlayStoreApp[] = [
+  {
+    packageId: 'com.dboapp',
+    name: 'DBO Salesman App',
+    category: 'Enterprise',
+    genre: 'Business · PT. Depoguna Bangunan Online',
+    badge: '4.1 ★ · 364 reviews',
+    description:
+      'Production Android salesman field application with offline-first Realm synchronization, store visits, order capture, and target achievement tracking.',
+    iconUrl:
+      'https://play-lh.googleusercontent.com/1zM5bePEbWaYdMPziy6SXzsE4ftFBlG8Zt5ks2ITvdD3w6_Q0z5QVLNvkzsoldnAl1M0z-DQauN-OU1osx4_sg=s0-br30',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.dboapp',
+  },
+  {
+    packageId: 'com.dbcbranchapp',
+    name: 'DBC Branch App',
+    category: 'Enterprise',
+    genre: 'Business · PT. Depoguna Bangunan Online',
+    badge: 'Enterprise Production',
+    description:
+      'Mobile operations application built for field merchandisers to streamline store execution, branch workflows, and reporting.',
+    iconUrl:
+      'https://play-lh.googleusercontent.com/VEKX48ZCHubJdysw77_D0cHnmRQAYTyEeuUijMxrTEU-zQKGEw5ZcWmzrCjQZVxvUn7fu_MMaJ4OlLCx2wzn_IE=s0-br30',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.dbcbranchapp',
+  },
   {
     packageId: 'com.belajarpemrograman',
     name: 'Belajar Pemrograman IT',

@@ -10,21 +10,16 @@ const Experience = () => {
     <div className="px-6 md:px-14 py-20 md:py-24">
       <div className="max-w-5xl mx-auto space-y-10">
         {/* Header */}
-        <header
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
-          data-aos="fade-up"
-        >
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">
-              Experience
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-[52ch]">
-              From frontend intern to leading web CMS and cross-platform mobile architecture.
-            </p>
-          </div>
-          <div className="font-mono text-xs text-zinc-400 tabular-nums shrink-0">
-            {EDUCATION_DATA.institution} · {EDUCATION_DATA.gpa}
-          </div>
+        <header data-aos="fade-up">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">
+            Experience
+          </h2>
+          <p className="mt-2 text-sm text-zinc-400 max-w-[54ch]">
+            From frontend intern to leading web CMS and cross-platform mobile architecture.{' '}
+            <span className="text-zinc-500">
+              ({EDUCATION_DATA.institution}, {EDUCATION_DATA.degree} · {EDUCATION_DATA.gpa})
+            </span>
+          </p>
         </header>
 
         {/* 1-Row Responsive Experience Cards */}

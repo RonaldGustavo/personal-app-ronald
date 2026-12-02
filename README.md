@@ -10,8 +10,8 @@ Live site: **[ronaldgustavo.my.id](https://www.ronaldgustavo.my.id/)**
 
 - **Hero & Identity:** Interactive `TypeAnimation` headline, direct resume download, quick links to LinkedIn, GitHub, Google Play, Email, and WhatsApp, and a Double-Bezel portrait frame.
 - **Experience & Credentials:** 1-row responsive career timeline covering **PT. Depoguna Bangunan Online** (*Section Head Frontend Engineer*, *Frontend Engineer*) and **PT. Mandiri Utama Finance**, **Binus University** (`GPA 3.67 / 4.00`), core technologies, and 2 peer-reviewed **IEEE Xplore** publications.
-- **Interactive Web Projects Workbench:** Master-detail desktop preview with live `iframe` browser chrome, loading skeleton, timeout fallback, and responsive grid view across React, Next.js, Nuxt 3, Angular 19, and Three.js projects.
-- **Published Mobile Apps:** Showcase of 10 Android apps shipped to the [Google Play Store](https://play.google.com/store/apps/dev?id=5727526072266179581) with real app icons and category filtering (`All`, `Utility & Education`, `Games`).
+- **Web Projects Workbench:** Enterprise React systems (**Portal App**, **DBO Manager App**, **Nova Design System**) with full-resolution UI previews, plus interactive live `iframe` demos across React, Next.js, Nuxt 3, Angular 19, and Three.js.
+- **Published Mobile Apps:** Enterprise production apps (**DBO Salesman App**, **DBC Branch App**) alongside 10 Android apps shipped to the [Google Play Store](https://play.google.com/store/apps/dev?id=5727526072266179581) with real app icons and category filtering (`All`, `Enterprise`, `Utility & Education`, `Games`).
 - **SEO & Branding:** Adaptive light/dark transparent SVG monogram (`RG.`), multi-resolution favicons, `JSON-LD` (`Person`, `WebSite`, `ProfilePage`), dynamic `opengraph-image`, `sitemap.xml`, and `robots.txt`.
 
 ---
