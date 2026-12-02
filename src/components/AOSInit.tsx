@@ -5,7 +5,12 @@ import 'aos/dist/aos.css';
 
 export default function AOSInit() {
   useEffect(() => {
-    AOS.init({ duration: 800, once: true, offset: 50 });
+    AOS.init({
+      duration: 700,
+      once: true,
+      offset: 40,
+      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
   }, []);
   return null;
 }

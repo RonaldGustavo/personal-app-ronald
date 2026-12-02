@@ -1,11 +1,11 @@
 {
-  "name": "Ronald Gustavo – Frontend Engineer Portfolio",
+  "name": "Ronald Gustavo | Senior Frontend Engineer",
   "short_name": "Ronald Gustavo",
-  "description": "Personal portfolio of Ronald Gustavo, a Frontend Engineer specializing in web and mobile apps.",
+  "description": "Portfolio of Ronald Gustavo, Section Head Frontend Engineer specializing in React, Next.js, TypeScript, React Native, Vue, and Flutter.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0c10",
-  "theme_color": "#0b0c10",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/favicon/favicon-16x16.png",

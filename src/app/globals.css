@@ -1,41 +1,46 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, Arial, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-body {
-  font-family: var(--font-sans);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #bb86fc, #ff4081);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-underline::after {
-  content: '';
-  position: absolute;
-  height: 2px;
-  width: 100%;
-  bottom: -6px;
-  left: 0;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #bb86fc, #ff4081);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    color: #fafafa;
   }
-  50% {
-    transform: translateY(-14px);
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #fafafa;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href] {
+    cursor: pointer;
   }
 }
 
-.float-animation {
-  animation: float 5s ease-in-out infinite;
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

@@ -8,15 +8,26 @@ interface ProfileProps {
 const Profile = ({ src, alt }: ProfileProps) => {
   return (
     <div
-      data-aos="flip-left"
-      data-aos-easing="ease-out-cubic"
-      data-aos-duration="2000"
-      className="relative w-full max-w-[260px] sm:max-w-[320px] md:max-w-[400px] aspect-square float-animation"
+      data-aos="fade-left"
+      data-aos-duration="700"
+      className="relative w-full max-w-[260px] sm:max-w-[310px] lg:max-w-[350px]"
     >
-      <div className="absolute inset-0 rounded-3xl bg-purple-800/20 shadow-[0_4px_20px_rgba(88,28,135,0.3)] translate-x-2 translate-y-2 scale-[0.96] z-0" />
-      <div className="absolute inset-0 rounded-3xl bg-purple-800/30 shadow-[0_8px_30px_rgba(88,28,135,0.4)] translate-x-4 translate-y-4 scale-[0.92] z-0" />
-      <div className="relative rounded-3xl overflow-hidden border border-purple-500/60 bg-white/5 shadow-[0_10px_30px_rgba(128,90,213,0.4)] transition-transform duration-300 hover:scale-[1.02] z-10 w-full h-full">
-        <Image src={src} alt={alt} fill className="object-cover" priority />
+      {/* Double-Bezel nested frame */}
+      <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85)]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[calc(2rem-0.5rem)] bg-zinc-900 shadow-[inset_0_1px_1px_rgba(255,255,255,0.14)] group">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 640px) 260px, (max-width: 1024px) 310px, 350px"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+            priority
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-transparent"
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </div>
   );

@@ -1,10 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 const siteUrl = 'https://www.ronaldgustavo.my.id';
-
-// Update this ONLY when the page content actually changes — not on every deploy.
-// Google ignores lastmod entirely if it proves unreliable.
-const lastContentUpdate = new Date('2026-07-29');
+const lastContentUpdate = new Date('2026-12-02');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,7 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteUrl,
       lastModified: lastContentUpdate,
       changeFrequency: 'monthly',
-      priority: 1,
+      priority: 1.0,
+    },
+    {
+      url: `${siteUrl}/privacy-policy`,
+      lastModified: lastContentUpdate,
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
   ];
 }

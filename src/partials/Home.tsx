@@ -1,33 +1,32 @@
-import { Contact, Intro, Profile, Skill } from '@/components';
-import { CONTACTS_DATA, SKILLS_DATA } from '@/data';
+import { Contact, Intro, Profile } from '@/components';
+import { CONTACTS_DATA } from '@/data';
 
 const Home = () => {
   return (
-    <div className="min-h-dvh w-full px-6 md:px-16 pt-20 pb-10 md:h-dvh md:pt-0 md:pb-0 md:flex md:items-center">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 grid-cols-1 w-full gap-6 md:gap-12">
-        {/* Text content – appears below image on mobile, left on desktop */}
-        <div className="flex items-center justify-center order-2 md:order-1">
-          <div className="space-y-8 w-full max-w-xl" data-aos="fade-right">
+    <div className="min-h-dvh w-full px-6 md:px-14 pt-24 pb-16 flex items-center">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 w-full gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-7 order-2 lg:order-1">
+          <div className="space-y-8" data-aos="fade-up" data-aos-duration="700">
             <Intro
-              welcomeText="Welcome to my portfolio"
-              nameSequence={['Ronald Gustavo', 1000, 'Developer', 1000]}
-              descriptions={[
-                'Frontend Engineer focused on building elegant and high-performance apps for Android, iOS, and the web.',
+              roleLabel="Section Head Frontend Engineer · Jakarta, ID"
+              nameSequence={[
+                'Ronald Gustavo',
+                2200,
+                'Frontend Architect',
+                1800,
+                'Web & Mobile Lead',
+                1800,
               ]}
+              summary="Architecting scalable React & Next.js web platforms, offline-first React Native apps, and cross-platform Flutter products. Leading frontend standards and shipping 10+ published Android apps."
             />
-            <Skill skillsData={SKILLS_DATA} />
             <Contact contacts={CONTACTS_DATA} />
           </div>
         </div>
 
-        {/* Profile image – appears on top on mobile, right on desktop */}
-        <div
-          className="flex items-center justify-center order-1 md:order-2"
-          data-aos="fade-left"
-        >
+        <div className="lg:col-span-5 flex items-center justify-center lg:justify-end order-1 lg:order-2">
           <Profile
             src="/assets/image/profile-ronald.webp"
-            alt="Ronald Gustavo – Frontend Engineer"
+            alt="Ronald Gustavo, Section Head Frontend Engineer"
           />
         </div>
       </div>

@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
-import Script from 'next/script';
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
@@ -13,21 +20,23 @@ const siteUrl = 'https://www.ronaldgustavo.my.id';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ronald Gustavo | Frontend Engineer',
+    default: 'Ronald Gustavo | Senior Frontend Engineer',
     template: '%s | Ronald Gustavo',
   },
   description:
-    'Frontend Engineer focused on building elegant and high-performance apps for Android, iOS, and the web.',
+    'Section Head Frontend Engineer building scalable React & Next.js web platforms, offline-first React Native apps, and 10+ Google Play products.',
   keywords: [
-    'Frontend Engineer',
-    'React',
-    'React Native',
-    'Vue',
-    'Flutter',
+    'Senior Frontend Engineer',
+    'Section Head Frontend Engineer',
+    'Frontend Architect',
+    'React Developer Indonesia',
+    'React Native Developer',
     'Next.js',
     'TypeScript',
-    'Web Developer',
-    'Mobile Developer',
+    'Expo',
+    'Vue.js',
+    'Nuxt',
+    'Flutter',
     'Ronald Gustavo',
   ],
   authors: [{ name: 'Ronald Gustavo', url: siteUrl }],
@@ -37,14 +46,18 @@ export const metadata: Metadata = {
   category: 'technology',
   metadataBase: new URL(siteUrl),
   referrer: 'origin-when-cross-origin',
-  alternates: { canonical: '/' },
+  alternates: { canonical: siteUrl },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   manifest: '/favicon/site.webmanifest',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      // Google Search needs a square icon that is a multiple of 48px.
       {
         url: '/favicon/android-chrome-192x192.png',
         sizes: '192x192',
@@ -74,21 +87,23 @@ export const metadata: Metadata = {
     google: '57YNAWSLZKQK7DFE8nkn6sX2LpBanYVZ6EAPUdYK6yA',
   },
   openGraph: {
-    type: 'website',
+    type: 'profile',
+    firstName: 'Ronald',
+    lastName: 'Gustavo',
+    username: 'RonaldGustavo',
     locale: 'en_US',
+    alternateLocale: ['id_ID'],
     url: siteUrl,
-    siteName: 'Ronald Gustavo – Portfolio',
-    title: 'Ronald Gustavo | Frontend Engineer',
+    siteName: 'Ronald Gustavo | Senior Frontend Engineer',
+    title: 'Ronald Gustavo | Senior Frontend Engineer',
     description:
-      'Frontend Engineer focused on building elegant and high-performance apps for Android, iOS, and the web.',
-    // og:image comes from app/opengraph-image.tsx (1200x630 PNG).
+      'Section Head Frontend Engineer building scalable React & Next.js web platforms, offline-first React Native apps, and 10+ Google Play products.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ronald Gustavo | Frontend Engineer',
+    title: 'Ronald Gustavo | Senior Frontend Engineer',
     description:
-      'Frontend Engineer focused on building elegant and high-performance apps for Android, iOS, and the web.',
-    // twitter:image comes from app/twitter-image.tsx.
+      'Section Head Frontend Engineer building scalable React & Next.js web platforms, offline-first React Native apps, and 10+ Google Play products.',
   },
   robots: {
     index: true,
@@ -96,7 +111,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      'max-video-preview': -1,
       'max-image-preview': 'large',
+      'max-snippet': -1,
     },
   },
 };
@@ -104,23 +121,72 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0c10',
+  themeColor: '#09090b',
   colorScheme: 'dark',
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Ronald Gustavo',
-  url: siteUrl,
-  image: `${siteUrl}/assets/image/profile-ronald.webp`,
-  jobTitle: 'Frontend Engineer',
-  description:
-    'Frontend Engineer specializing in React, React Native, Vue, Flutter, and Node.js.',
-  email: 'mailto:ronaldgustavo.rg@gmail.com',
-  sameAs: ['https://github.com/RonaldGustavo'],
-  knowsAbout: ['React', 'React Native', 'Vue', 'Flutter', 'Node.js', 'TypeScript', 'Next.js'],
-  mainEntityOfPage: siteUrl,
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Ronald Gustavo',
+      url: siteUrl,
+      image: `${siteUrl}/assets/image/profile-ronald.webp`,
+      jobTitle: 'Section Head Frontend Engineer',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'PT. Depoguna Bangunan Online',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Binus University',
+      },
+      description:
+        'Senior Frontend Engineer specializing in React, Next.js, TypeScript, React Native, Expo, Vue.js, Nuxt, Flutter, and Node.js.',
+      email: 'mailto:ronaldgustavo.rg@gmail.com',
+      sameAs: [
+        'https://github.com/RonaldGustavo',
+        'https://www.linkedin.com/in/ronald-gustavo-s-kom-369a4820a/',
+        'https://play.google.com/store/apps/dev?id=5727526072266179581',
+      ],
+      knowsAbout: [
+        'Frontend Architecture',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'React Native',
+        'Expo',
+        'Vue.js',
+        'Nuxt',
+        'Flutter',
+        'Node.js',
+        'GraphQL',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Ronald Gustavo | Senior Frontend Engineer',
+      description:
+        'Portfolio of Ronald Gustavo, Section Head Frontend Engineer specializing in web and cross-platform mobile architecture.',
+      author: {
+        '@id': `${siteUrl}/#person`,
+      },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: 'Ronald Gustavo | Senior Frontend Engineer',
+      mainEntity: {
+        '@id': `${siteUrl}/#person`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -128,10 +194,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950 focus:outline-none"
+        >
+          Skip to content
+        </a>
         {children}
-        <Script
-          id="json-ld"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
